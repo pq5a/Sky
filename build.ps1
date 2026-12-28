@@ -35,6 +35,20 @@ switch ($Task) {
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 if ($Task -eq 'build') {
-    Copy-Item 'target\release\sky.exe' 'Sky.exe' -Force -ErrorAction Stop
+    $ErrorActionPreference = 'Stop'
+    # Windows can't overwrite a running program, but it can rename one. So a Sky that is open keeps
+    # running as Sky.old.exe, and the next start uses the new version.
+    if (Test-Path 'Sky.exe') {
+        try {
+            Remove-Item 'Sky.old.exe' -Force -ErrorAction Ignore
+            Move-Item 'Sky.exe' 'Sky.old.exe' -Force
+        } catch {
+            Write-Host 'Could not replace Sky.exe. Close every Sky window and build again.'
+            exit 1
+        }
+    }
+    Copy-Item 'target\release\sky.exe' 'Sky.exe'
+    Remove-Item 'Sky.old.exe' -Force -ErrorAction SilentlyContinue
     Write-Host "Built $PSScriptRoot\Sky.exe"
 }
+exit 0

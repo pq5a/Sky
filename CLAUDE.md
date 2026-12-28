@@ -16,7 +16,7 @@ cargo fmt
 
 The first build compiles the engine and is very slow; run it in the background. Never run
 `cargo clean` or `cargo update` without asking, since both can force that build again.
-Close Sky before building: Windows can't overwrite an `.exe` that is running.
+You can build while Sky is open, but restart it to get the new version.
 
 ## Where things are
 
