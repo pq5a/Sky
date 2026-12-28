@@ -1,0 +1,25 @@
+[package]
+name = "sky"
+version = "0.1.0"
+edition = "2024"
+description = "A small web browser written in Rust on top of Servo, the engine started at Mozilla"
+license = "MPL-2.0"
+repository = "https://github.com/pq5a/Sky"
+
+[dependencies]
+# The web engine. Keep the exact version pinned: its API changes every release.
+servo = { version = "=0.9.0", features = ["webgl", "subtlecrypto", "brotli-compression-stream"] }
+
+# Window and toolbar. These versions match what Servo 0.9 itself is tested with.
+egui = "0.34.3"
+egui-winit = { version = "0.34.3", default-features = false, features = ["clipboard"] }
+egui_glow = { version = "0.34.3", features = ["winit"] }
+winit = "0.30.13"
+euclid = "0.22"
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+url = "2.5"
+
+[profile.release]
+opt-level = 2
+debug = false
+strip = true

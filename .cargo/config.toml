@@ -1,0 +1,8 @@
+# Servo's C++ parts are built with clang on Windows. build.ps1 puts LLVM on PATH.
+[target.x86_64-pc-windows-msvc]
+linker = "lld-link.exe"
+
+[env]
+CC_x86_64_pc_windows_msvc = "clang-cl.exe"
+CXX_x86_64_pc_windows_msvc = "clang-cl.exe"
+SERVO_STYLE_THREAD_STACK_SIZE_KB = "8192"
