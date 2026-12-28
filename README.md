@@ -6,6 +6,9 @@ There is no Chromium in it.
 
 **[Download Sky.exe](https://github.com/pq5a/Sky/releases/latest)** (Windows, 64-bit)
 
+If Windows says `VCRUNTIME140.dll` or `MSVCP140.dll` is missing, install the
+[Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) from Microsoft.
+
 ## What works
 
 - Tabs, back, forward, reload
